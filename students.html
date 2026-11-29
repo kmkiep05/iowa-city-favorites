@@ -1,1 +1,449 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Student Guide | HawkSpot</title>
+
+  <style>
+    :root {
+      --black: #000000;
+      --gold: #FFCD00;
+      --cream: #FFFAF0;
+      --white: #FFFFFF;
+      --muted: #F5E9DC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: var(--black);
+      background: var(--cream);
+    }
+
+    .notice {
+      padding: 12px 18px;
+      background: var(--muted);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 25px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3rem);
+    }
+
+    header p {
+      margin: 5px 0 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px;
+      background: var(--black);
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a:focus,
+    nav a[aria-current="page"] {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 28px 20px 45px;
+    }
+
+    .intro {
+      background: var(--muted);
+      border-left: 7px solid var(--gold);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+
+    .intro h2 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    h2, h3 {
+      color: var(--black);
+    }
+
+    .section-intro {
+      margin-top: -8px;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid #e5dccd;
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 21px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .feature {
+      background: var(--black);
+      color: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 30px 0;
+    }
+
+    .feature h2 {
+      color: var(--gold);
+      margin-top: 0;
+    }
+
+    .feature a {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .feature a:hover {
+      color: var(--white);
+    }
+
+    .checklist {
+      background: var(--white);
+      border: 1px solid #e5dccd;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 30px;
+    }
+
+    .checklist li {
+      margin-bottom: 10px;
+    }
+
+    .tip {
+      background: var(--muted);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+
+    footer {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 25px 18px;
+      border-top: 5px solid var(--gold);
+    }
+
+    footer p {
+      margin: 8px auto;
+      max-width: 850px;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    footer a:hover {
+      color: var(--white);
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav a {
+        padding: 10px;
+      }
+
+      main {
+        padding: 20px 15px 35px;
+      }
+
+      .intro {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="notice">
+    This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.
+  </div>
+
+  <header>
+    <h1>HawkSpot</h1>
+    <p>Your guide to student life in Iowa City</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="weekend.html">Weekend Activities</a>
+    <a href="cheap.html">Cheap Things to Do</a>
+    <a href="students.html" aria-current="page">College Student Guide</a>
+    <a href="sports.html">Sporting Events</a>
+  </nav>
+
+  <main>
+
+    <section class="intro">
+      <span class="tag">Hawkeye Student Guide</span>
+      <h2>Making the Most of College Life in Iowa City</h2>
+      <p>
+        College is about more than classes and exams. It is also about
+        meeting new people, exploring your city, finding your favorite
+        study spots, and making memories along the way.
+      </p>
+      <p>
+        Whether you are a first-year student or getting ready to graduate,
+        HawkSpot has tips to help you enjoy your time at the University
+        of Iowa while balancing school, social life, and your budget.
+      </p>
+    </section>
+
+    <h2>Getting Involved on Campus</h2>
+    <p class="section-intro">
+      One of the easiest ways to make college feel like home is to get
+      involved and find people who share your interests.
+    </p>
+
+    <section class="cards">
+      <article class="card">
+        <span class="tag">Meet People</span>
+        <h3>Join a Student Organization</h3>
+        <p>
+          Explore student organizations, clubs, and campus groups.
+          Whether you enjoy volunteering, sports, business, or the arts,
+          getting involved is a great way to meet new people and build
+          connections outside the classroom.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Try Something New</span>
+        <h3>Attend Campus Events</h3>
+        <p>
+          Look for student events, guest speakers, performances, workshops,
+          and campus traditions. Attend something new with a friend or
+          challenge yourself to go on your own.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Hawkeye Spirit</span>
+        <h3>Show Your School Pride</h3>
+        <p>
+          Get involved in Hawkeye traditions, support University of Iowa
+          athletics, and enjoy the energy around campus on game days.
+          Wearing black and gold is always a good place to start!
+        </p>
+      </article>
+    </section>
+
+    <h2>Study Smarter, Not Harder</h2>
+    <p class="section-intro">
+      Finding a routine that works for you can make a big difference
+      throughout the semester.
+    </p>
+
+    <section class="cards">
+      <article class="card">
+        <h3>Find Your Study Spot</h3>
+        <p>
+          Try different libraries, campus study areas, or quiet coffee
+          shops to figure out where you focus best. Some students prefer
+          a quiet environment, while others work better with background
+          noise.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Stay Organized</h3>
+        <p>
+          Use a planner or digital calendar to keep track of assignments,
+          exams, work shifts, and social plans. Breaking larger projects
+          into smaller tasks can make busy weeks feel more manageable.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Take Breaks</h3>
+        <p>
+          Give yourself time to recharge. Take a walk, grab a snack,
+          stretch, or step away from your screen. A short break can help
+          you return to studying with a clearer mind.
+        </p>
+      </article>
+    </section>
+
+    <section class="feature">
+      <h2>Make Your Student Budget Go Further</h2>
+      <p>
+        You do not need to spend a lot of money to enjoy everything
+        college has to offer. Look for free events, share costs with
+        friends, and plan your weekends before you spend.
+      </p>
+      <p>
+        Need ideas? Check out our
+        <a href="cheap.html">Cheap Things to Do</a>
+        page for free and low-cost activities around Iowa City.
+      </p>
+    </section>
+
+    <h2>Everyday Iowa City Tips</h2>
+
+    <section class="cards">
+      <article class="card">
+        <span class="tag">Getting Around</span>
+        <h3>Plan Your Transportation</h3>
+        <p>
+          Think about how you will get to class, work, and weekend
+          activities. Check current campus transportation information
+          and local bus routes before heading out.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Explore</span>
+        <h3>Get to Know Downtown</h3>
+        <p>
+          Spend time exploring local shops, restaurants, parks, and
+          community events. Try somewhere new instead of sticking to
+          the same routine every weekend.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Stay Connected</span>
+        <h3>Build Your Community</h3>
+        <p>
+          Make time for friends, roommates, classmates, and family.
+          Small plans like getting lunch, studying together, or going
+          for a walk can help create meaningful connections.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Be Prepared</span>
+        <h3>Check the Weather</h3>
+        <p>
+          Iowa weather can change throughout the year. Check the
+          forecast before making plans and keep layers, comfortable
+          shoes, and weather-appropriate clothing on hand.
+        </p>
+      </article>
+    </section>
+
+    <h2>Your College Weekend Checklist</h2>
+
+    <section class="checklist">
+      <p>
+        A little planning can help you make the most of your weekend
+        without forgetting your school responsibilities.
+      </p>
+      <ul>
+        <li>Check upcoming assignments and deadlines.</li>
+        <li>Make time for friends or a campus event.</li>
+        <li>Set a realistic weekend spending budget.</li>
+        <li>Find one new place or activity to explore.</li>
+        <li>Leave time to relax and recharge.</li>
+        <li>Get ready for the week ahead.</li>
+      </ul>
+    </section>
+
+    <section class="tip">
+      <h2>Ready to Make Weekend Plans?</h2>
+      <p>
+        There is always something new to discover in Iowa City.
+        Explore activities, find affordable ideas, and make the most
+        of your time as a Hawkeye.
+      </p>
+      <p>
+        <strong>
+          Start exploring with
+          <a href="weekend.html">Weekend Activities</a>.
+        </strong>
+      </p>
+    </section>
+
+    <p>
+      Information on this page is intended as general student-life
+      guidance. Check official University of Iowa and local resources
+      for current schedules, transportation information, campus
+      services, and event details.
+    </p>
+
+  </main>
+
+  <footer>
+    <p>
+      This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.
+    </p>
+
+    <p>HawkSpot | Dream up your next Iowa City adventure.</p>
+
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="weekend.html">Weekend Activities</a> |
+      <a href="cheap.html">Cheap Things to Do</a> |
+      <a href="students.html">College Student Guide</a> |
+      <a href="sports.html">Sporting Events</a>
+    </p>
+  </footer>
+
+</body>
+</html>
+
