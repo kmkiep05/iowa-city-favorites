@@ -1,40 +1,44 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weekend Activities | HawkSpot</title>
+
   <style>
     :root {
-      --red: #a51d32;
-      --gold: #f2c14e;
-      --cream: #fffaf0;
-      --dark: #29262a;
-      --white: #ffffff;
-      --muted: #f5e9dc;
+      --black: #000000;
+      --gold: #FFCD00;
+      --cream: #FFFAF0;
+      --white: #FFFFFF;
+      --muted: #F5E9DC;
+      --light-gold: #FFF0B3;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.6;
-      color: var(--dark);
+      color: var(--black);
       background: var(--cream);
     }
 
     .notice {
       padding: 12px 18px;
-      background: #fff0cf;
-      color: #49351b;
+      background: var(--light-gold);
+      color: var(--black);
       text-align: center;
       font-size: 0.88rem;
     }
 
     header {
-      background: var(--red);
-      color: var(--white);
+      background: var(--black);
+      color: var(--gold);
       padding: 25px 20px;
       text-align: center;
     }
@@ -44,15 +48,21 @@
       font-size: clamp(2rem, 6vw, 3rem);
     }
 
-    header p { margin: 5px 0 0; }
+    header p {
+      margin: 5px 0 0;
+      color: var(--white);
+    }
 
+    /* Navigation */
     nav {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
       padding: 14px;
-      background: var(--dark);
+      background: var(--black);
+      border-top: 2px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
     }
 
     nav a {
@@ -61,11 +71,18 @@
       padding: 9px 13px;
       border-radius: 6px;
       font-weight: bold;
+      transition: 0.2s;
     }
 
-    nav a:hover, nav a:focus {
+    nav a:hover,
+    nav a:focus {
       background: var(--gold);
-      color: var(--dark);
+      color: var(--black);
+    }
+
+    nav a[aria-current="page"] {
+      background: var(--gold);
+      color: var(--black);
     }
 
     main {
@@ -74,23 +91,35 @@
       padding: 28px 20px 45px;
     }
 
+    /* Intro section */
     .intro {
-      background: var(--muted);
+      background: var(--white);
       border-left: 7px solid var(--gold);
       border-radius: 12px;
       padding: 25px;
       margin-bottom: 28px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
     }
 
-    h2, h3 { color: var(--red); }
-    .intro h2 { margin-top: 0; font-size: 2rem; }
+    h2,
+    h3 {
+      color: var(--black);
+    }
 
+    .intro h2 {
+      margin-top: 15px;
+      font-size: 2rem;
+    }
+
+    /* Day headings */
     .day-title {
-      border-bottom: 2px solid var(--gold);
+      color: var(--black);
+      border-bottom: 3px solid var(--gold);
       padding-bottom: 8px;
       margin-top: 32px;
     }
 
+    /* Activity cards */
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -100,48 +129,89 @@
     .card {
       background: var(--white);
       border: 1px solid #eadfd4;
+      border-top: 4px solid var(--gold);
       border-radius: 12px;
       padding: 21px;
-      box-shadow: 0 3px 10px rgba(41, 38, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
     }
 
-    .card h3 { margin-top: 0; }
+    .card h3 {
+      margin-top: 12px;
+    }
 
+    /* Time tags */
     .tag {
       display: inline-block;
-      background: #fff0cf;
+      background: var(--gold);
+      color: var(--black);
       padding: 4px 9px;
       border-radius: 20px;
       font-size: 0.83rem;
       font-weight: bold;
     }
 
+    /* Weekend planning note */
     .note {
-      padding: 18px;
+      padding: 22px;
       border-radius: 9px;
-      background: #f1e8e1;
+      background: var(--muted);
+      border-left: 6px solid var(--gold);
       margin-top: 30px;
     }
 
+    .note h2 {
+      margin-top: 0;
+    }
+
+    /* Footer */
     footer {
-      background: var(--dark);
+      background: var(--black);
       color: var(--white);
       text-align: center;
       padding: 25px 18px;
+      border-top: 4px solid var(--gold);
     }
 
-    footer p { margin: 8px auto; max-width: 850px; }
-    footer a { color: var(--gold); }
+    footer p {
+      margin: 8px auto;
+      max-width: 850px;
+    }
 
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* Mobile layout */
     @media (max-width: 600px) {
-      nav { flex-direction: column; text-align: center; }
-      nav a { padding: 10px; }
-      main { padding: 20px 15px 35px; }
-      .intro { padding: 20px; }
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav a {
+        padding: 10px;
+      }
+
+      main {
+        padding: 20px 15px 35px;
+      }
+
+      .intro {
+        padding: 20px;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <div class="notice">
     This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.
   </div>
@@ -156,17 +226,22 @@
     <a href="weekend.html" aria-current="page">Weekend Activities</a>
     <a href="cheap.html">Cheap Things to Do</a>
     <a href="students.html">College Student Guide</a>
+    <a href="sports.html">Sporting Events</a>
   </nav>
 
   <main>
+
     <section class="intro">
       <span class="tag">Your Weekend Guide</span>
+
       <h2>Things to Do in the Iowa City Area This Weekend</h2>
+
       <p>
         Whether you want to get outside, discover downtown, catch a game-day
         atmosphere, or spend time with friends, there's always a new way to
         plan your weekend. Start with these fictional HawkSpot event ideas.
       </p>
+
       <p>
         The activities, schedules, prices, and venues on this page are invented
         for a class project, not real local listings.
@@ -174,7 +249,9 @@
     </section>
 
     <h2 class="day-title">Friday: Kick Off the Weekend</h2>
+
     <section class="cards">
+
       <article class="card">
         <span class="tag">5:00–7:00 p.m.</span>
         <h3>Downtown Art & Photo Walk</h3>
@@ -200,10 +277,13 @@
         <p><strong>Fictional cost:</strong> Free entry</p>
         <p><strong>Good for:</strong> Meeting people and friendly competition</p>
       </article>
+
     </section>
 
     <h2 class="day-title">Saturday: Get Out and Explore</h2>
+
     <section class="cards">
+
       <article class="card">
         <span class="tag">9:00–11:00 a.m.</span>
         <h3>Hawkeye Morning Walk</h3>
@@ -242,10 +322,13 @@
         <p><strong>Fictional cost:</strong> Free entry</p>
         <p><strong>Good for:</strong> Sports fans</p>
       </article>
+
     </section>
 
     <h2 class="day-title">Sunday: Recharge Before Monday</h2>
+
     <section class="cards">
+
       <article class="card">
         <span class="tag">10:00 a.m.–12:00 p.m.</span>
         <h3>Cozy Café & Journaling</h3>
@@ -269,35 +352,46 @@
         <p><strong>Location:</strong> Fictional HawkSpot Student Hub</p>
         <p><strong>Fictional cost:</strong> $2 suggested supply contribution</p>
       </article>
+
     </section>
 
     <section class="note">
       <h2>Build Your Own Weekend</h2>
+
       <p>
         Pair a free morning walk with a downtown afternoon, then finish with
         game night. For a lower-cost weekend, bring snacks from home, share
         transportation when appropriate, and choose activities that do not
         require tickets.
       </p>
+
       <p>
         Remember that all events and prices above are fictional examples.
         Confirm real venue details, opening hours, and official sports
         schedules before making actual plans.
       </p>
     </section>
+
   </main>
 
   <footer>
+
     <p>
       This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.
     </p>
+
     <p>HawkSpot | Dream up your next Iowa City adventure.</p>
+
     <p>
       <a href="index.html">Home</a> |
       <a href="weekend.html">Weekend Activities</a> |
       <a href="cheap.html">Cheap Things to Do</a> |
-      <a href="students.html">College Student Guide</a>
+      <a href="students.html">College Student Guide</a> |
+      <a href="sports.html">Sporting Events</a>
     </p>
+
   </footer>
+
 </body>
 </html>
+
